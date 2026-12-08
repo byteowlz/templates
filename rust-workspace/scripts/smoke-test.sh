@@ -30,7 +30,7 @@ echo "==> Assert identity substitution (no stale template tokens)"
 # names in their own replacement tables, so exclude them from the scan.
 STALE=$(
   grep -rInE \
-    'rust-workspace|{{project_name}}_cli|{{project_name}}_core|{{project_name}}_tui|{{project_name}}_mcp|{{project_name}}_api|RUST_WORKSPACE|\{\{project_name\}\}|your-binary-name' \
+    'rust-workspace|{{project_name}}_cli|{{project_name}}_core|{{project_name}}_tui|{{project_name}}_mcp|{{project_name}}_api|RUST_WORKSPACE|\{\{project_name\}\}|\{\{PROJECT_NAME_UPPER\}\}|your-binary-name' \
     "$DEST" \
     --exclude=new-cli.sh --exclude=new-cli.ps1 \
     --exclude=smoke-test.sh --exclude=drift-check.sh --exclude=privilege-boundary-test.sh || true

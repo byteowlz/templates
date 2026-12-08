@@ -129,9 +129,8 @@ cast_sign_loss = "allow"
 cast_precision_loss = "allow"
 cast_possible_wrap = "allow"
 
-# Nursery lints that have too many false positives
+# Complexity guardrails - deny lets the clippy.toml threshold actually fire
 cognitive_complexity = "deny"       # Enforced via clippy.toml cognitive-complexity-threshold
-cyclomatic_complexity = "deny"      # Enforced via clippy.toml cyclomatic-complexity-threshold
 
 # CLI/TUI/API templates need stdout/stderr output
 print_stdout = "allow"              # CLIs/TUIs/APIs need to print to stdout

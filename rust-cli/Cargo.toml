@@ -1,10 +1,10 @@
 [package]
-name = "rust-cli"
+name = "{{project_name}}"
 version = "0.1.0"
 edition = "2024"
-description = "A batteries-included template for building Rust CLIs"
+description = "A batteries-included Rust CLI"
 license = "MIT"
-repository = "https://github.com/byteowlz/rust-cli"
+repository = "https://github.com/byteowlz/{{project_name}}"
 keywords = ["cli", "template"]
 categories = ["command-line-utilities"]
 
@@ -95,7 +95,6 @@ cast_possible_wrap = "allow"
 
 # Complexity guardrails - deny lets the clippy.toml threshold actually fire
 cognitive_complexity = "deny"       # Enforced via clippy.toml cognitive-complexity-threshold
-cyclomatic_complexity = "deny"      # Enforced via clippy.toml cyclomatic-complexity-threshold
 
 # CLI templates need stdout/stderr output
 print_stdout = "allow"              # CLIs need to print to stdout

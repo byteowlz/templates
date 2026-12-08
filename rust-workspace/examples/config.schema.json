@@ -1,8 +1,8 @@
 {
-  "$id": "https://github.com/byteowlz/rust-workspace/schemas/config.schema.json",
+  "$id": "https://github.com/byteowlz/{{project_name}}/schemas/config.schema.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "rust-workspace configuration",
-  "description": "Configuration schema for rust-workspace",
+  "title": "{{project_name}} configuration",
+  "description": "Configuration schema for {{project_name}}",
   "type": "object",
   "properties": {
     "$schema": {

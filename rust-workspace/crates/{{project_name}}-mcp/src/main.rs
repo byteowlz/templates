@@ -1,4 +1,4 @@
-//! MCP server for rust-workspace.
+//! MCP server for {{project_name}}.
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -44,7 +44,7 @@ async fn try_main() -> Result<()> {
 }
 
 #[derive(Debug, Parser)]
-#[command(author, version, about = "MCP server for rust-workspace")]
+#[command(author, version, about = "MCP server for {{project_name}}")]
 struct Cli {
     #[command(flatten)]
     common: CommonOpts,
@@ -114,7 +114,7 @@ impl McpServer {
 impl ServerHandler for McpServer {
     fn get_info(&self) -> ServerInfo {
         let mut info = ServerInfo::default();
-        info.instructions = Some("MCP server for rust-workspace template".to_string());
+        info.instructions = Some("MCP server for {{project_name}}".to_string());
         info.capabilities = ServerCapabilities::builder().enable_tools().build();
         info
     }

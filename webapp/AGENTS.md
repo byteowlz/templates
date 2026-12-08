@@ -49,9 +49,9 @@ byteowlz `webapp` template).
 ## Service registry protocol
 
 - `just dev` and `just serve` register this UI at the byteowlz service registry
-  (`http://100.64.0.12:8774`, default group `misc`, default port `8790`) and
-  unregister on exit. If you start a dev server by hand, run `just register`
-  and `just unregister` around it.
+  (`REGISTRY` env, default `http://localhost:8774`; default group `misc`, default
+  port `8790`) and unregister on exit. If you start a dev server by hand, run
+  `just register` and `just unregister` around it.
 - Pick a free `PORT` if 8790 is taken; set `GROUP=` to the tool's domain
   (pixelgym | voice | ops | infra | gpu | misc).
 

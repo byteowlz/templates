@@ -1,4 +1,4 @@
-//! CLI interface for rust-workspace.
+//! CLI interface for {{project_name}}.
 
 use std::env;
 use std::io::{self, IsTerminal};

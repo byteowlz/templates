@@ -3,7 +3,7 @@
 # Env overrides: NAME, PORT, REGISTRY
 set -euo pipefail
 
-REGISTRY_URL="${REGISTRY:-http://100.64.0.12:8774}"
+REGISTRY_URL="${REGISTRY:-http://localhost:8774}"
 NAME="${NAME:-{{project_name}}}"
 PORT="${PORT:-8790}"
 

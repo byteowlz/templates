@@ -1,4 +1,4 @@
-//! Shared core library for the rust-workspace template.
+//! Shared core library for {{project_name}}.
 //!
 //! This crate provides:
 //! - Configuration loading and management
@@ -17,8 +17,8 @@ pub use paths::{AppPaths, default_cache_dir};
 pub use schema::{generate_example_config, generate_schema, write_generated_files};
 
 /// Application name used for config directories and environment prefix.
-/// Override this constant when scaffolding a new project.
-pub const APP_NAME: &str = "rust-workspace";
+/// Substituted from the project name at scaffold time.
+pub const APP_NAME: &str = "{{project_name}}";
 
 /// Returns the environment variable prefix for this application.
 #[must_use]

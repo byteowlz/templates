@@ -11,7 +11,7 @@ Create a new CLI project by cloning this template into DIR (defaults to <name>).
 Renames the crate, its code identifier, environment prefix, and every
 project-identity reference (README, config paths, schema URLs, CI, justfile)
 from the template defaults to <name>. Rust imports use the underscored form,
-so this script rewrites both `rust-cli` and `rust_cli`.
+so this script rewrites the `{{project_name_underscore}}` identifier.
 
 Options:
   -h, --help      Show this message
@@ -105,13 +105,13 @@ dest = pathlib.Path(sys.argv[2])
 underscore = name.replace('-', '_')
 upper = name.upper().replace('-', '_')
 
-# Order matters: replace the exact package name and env prefix before the
-# shorter hyphenated shorthand, and replace the underscored crate identifier
-# (used in `use rust_cli::...` imports) that byt-era scaffolding missed.
+# Order matters: rewrite the longest, most specific scaffolding placeholders
+# before the shorter ones (`{{project_name_underscore}}` contains
+# `{{project_name}}` as a prefix), and rewrite the underscored crate identifier
+# (used in `use {{project_name_underscore}}::...` imports).
 replacements = [
-    ("rust-cli", name),
-    ("rust_cli", underscore),
-    ("RUST_CLI", upper),
+    ("{{PROJECT_NAME_UPPER}}", upper),
+    ("{{project_name_underscore}}", underscore),
     ("{{project_name}}", name),
     ("your-binary-name", name),
 ]

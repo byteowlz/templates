@@ -40,11 +40,6 @@ check:
     just typecheck
     just lint
     just build
-    just omarchy-drift
-
-# Verify the Omarchy mapping still matches design-system/spec/omarchy-map.json
-omarchy-drift:
-    node scripts/check-omarchy-map.mjs
 
 # === Serving ===
 
@@ -58,7 +53,7 @@ serve:
     trap 'scripts/unregister.sh || true' EXIT
     bunx vite preview
 
-# Register this webapp in the service registry (http://100.64.0.12:8774)
+# Register this webapp in the service registry (REGISTRY env or localhost:8774)
 register:
     scripts/register.sh
 

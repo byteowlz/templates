@@ -1,4 +1,4 @@
-//! rust-cli: A batteries-included template for building Rust CLIs.
+//! {{project_name}}: A batteries-included Rust CLI.
 
 use std::env;
 use std::fmt;
@@ -15,7 +15,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 const APP_NAME: &str = env!("CARGO_PKG_NAME");
-const REPO_URL: &str = "https://github.com/byteowlz/rust-cli";
+const REPO_URL: &str = "https://github.com/byteowlz/{{project_name}}";
 
 fn main() -> anyhow::Result<()> {
     try_main()
@@ -636,7 +636,7 @@ fn default_parallelism() -> usize {
 
 // Re-use schema generation from library
 fn generate_schema(project_name: &str, repo_url: &str) -> Result<String> {
-    rust_cli::generate_schema(project_name, repo_url)
+    {{project_name_underscore}}::generate_schema(project_name, repo_url)
 }
 
 impl fmt::Display for AppPaths {

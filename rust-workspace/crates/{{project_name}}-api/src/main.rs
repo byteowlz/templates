@@ -1,4 +1,4 @@
-//! HTTP API server for rust-workspace.
+//! HTTP API server for {{project_name}}.
 
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -37,7 +37,7 @@ async fn try_main() -> Result<()> {
 }
 
 #[derive(Debug, Parser)]
-#[command(author, version, about = "HTTP API server for rust-workspace")]
+#[command(author, version, about = "HTTP API server for {{project_name}}")]
 struct Cli {
     #[command(flatten)]
     common: CommonOpts,

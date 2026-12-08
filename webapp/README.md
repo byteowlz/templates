@@ -5,7 +5,7 @@ A focused byteowlz webapp (workbench/tool) built from the `webapp` template.
 ## Stack
 
 - **Bun + Vite + TypeScript (strict)** — one command to dev, one to build.
-- **React 19** — component model agents already know from oqto/foxline apps.
+- **React 19** — component model agents already know from oqto and other house apps.
 - **Tailwind CSS v4** via `@tailwindcss/vite` — token layer in `src/index.css`.
 - **byteowlz design system** — house scheme `oqto-dark` committed as slot → role
   tokens (see `docs/design-system.md`). No component-library lock-in; `Button`
@@ -32,10 +32,10 @@ registered), `omarchy` (apply the machine's omarchy theme), `oqto-bundle` /
 
 ## Service registry
 
-Dev and serve register the UI at `http://100.64.0.12:8774` (group `misc`,
-port `8790` by default — override with `PORT=`, `GROUP=`, `NAME=`) and
-unregister on exit. Keep that contract: every byteowlz web UI should be
-discoverable fleet-wide.
+Dev and serve register the UI at the service registry (`REGISTRY` env, default
+`http://localhost:8774`; group `misc`, port `8790` by default — override with
+`PORT=`, `GROUP=`, `NAME=`) and unregister on exit. Keep that contract: every
+byteowlz web UI should be discoverable fleet-wide.
 
 ## Conventions
 

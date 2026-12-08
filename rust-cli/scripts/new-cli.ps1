@@ -83,9 +83,8 @@ try {
         }
         # .Replace is case-sensitive literal replacement (unlike -replace).
         $updated = $fullText
-            .Replace('rust-cli', $Name)
-            .Replace('rust_cli', $underscore)
-            .Replace('RUST_CLI', $upper)
+            .Replace('{{PROJECT_NAME_UPPER}}', $upper)
+            .Replace('{{project_name_underscore}}', $underscore)
             .Replace('{{project_name}}', $Name)
             .Replace('your-binary-name', $Name)
         if ($updated -ne $fullText) {

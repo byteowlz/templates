@@ -8,7 +8,7 @@ use anyhow::Context as _;
 use {{project_name}}_core::{APP_NAME, write_generated_files};
 
 /// Repository URL for schema $id.
-const REPO_URL: &str = "https://github.com/byteowlz/rust-workspace";
+const REPO_URL: &str = "https://github.com/byteowlz/{{project_name}}";
 
 fn main() -> anyhow::Result<()> {
     // Find workspace root (where examples/ lives)

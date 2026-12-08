@@ -87,8 +87,7 @@ try {
         }
         # .Replace is case-sensitive literal replacement.
         $updated = $fullText
-            .Replace('rust-workspace', $Name)
-            .Replace('RUST_WORKSPACE', $upper)
+            .Replace('{{PROJECT_NAME_UPPER}}', $upper)
             .Replace('{{project_name}}-core', "$Name-core")
             .Replace('{{project_name}}-cli', "$Name-cli")
             .Replace('{{project_name}}-tui', "$Name-tui")

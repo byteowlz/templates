@@ -81,12 +81,12 @@ pub fn generate_example_config(project_name: &str) -> Result<String> {
     let mut output = String::new();
     let _ = write!(
         output,
-        r#"#:schema {schema_url}
+        r"#:schema {schema_url}
 
 # Configuration for {project_name}.
 # Copy this file to $XDG_CONFIG_HOME/{project_name}/config.toml and adjust as needed.
 
-"#
+"
     );
     output.push_str(&toml_body);
 
@@ -183,14 +183,14 @@ mod tests {
     use crate::APP_NAME;
 
     /// Repository URL for schema generation.
-    const REPO_URL: &str = "https://github.com/byteowlz/rust-workspace";
+    const REPO_URL: &str = "https://github.com/byteowlz/{{project_name}}";
 
     #[test]
     fn test_schema_generation() -> Result<()> {
         let schema = generate_schema(APP_NAME, REPO_URL)?;
         anyhow::ensure!(schema.contains("\"title\""), "schema title is missing");
         anyhow::ensure!(
-            schema.contains("rust-workspace configuration"),
+            schema.contains("{{project_name}} configuration"),
             "schema description is missing"
         );
         anyhow::ensure!(schema.contains("\"$id\""), "schema $id is missing");

@@ -8,7 +8,7 @@ Usage: new-cli.sh <name> [--path DIR]
 
 Create a new workspace project by cloning this template into DIR (defaults to <name>).
 
-Renames all crates from rust-* to <name>-*, rewrites their code identifiers
+Renames all crates from {{project_name}}-* to <name>-*, rewrites their code identifiers
 ({{project_name}}_core, {{project_name}}_cli, ... used in `use` statements), the environment prefix,
 the workspace name, and every project-identity reference (README, config
 paths, schema URLs, CI, justfile) from the template defaults to <name>.
@@ -106,16 +106,17 @@ underscore = name.replace('-', '_')
 upper = name.upper().replace('-', '_')
 
 # Order matters:
-# 1. Replace the workspace name and env prefix first.
-# 2. Rewrite each crate's hyphenated name (`{{project_name}}-core` -> `<name>-core`) and
-#    its underscored code identifier (`{{project_name}}_core`) used in `use rust_*::...`
+# 1. Rewrite each crate's hyphenated name (`{{project_name}}-core` -> `<name>-core`) and
+#    its underscored code identifier (`{{project_name}}_core`) used in `use {{project_name}}_*::...`
 #    imports — these aliases are what byt-era scaffolding missed and left
 #    uncompilable. Exact names only: `rust-magic-linter` (a lint preset) and
 #    `dtolnay/rust-toolchain` (a CI action) must stay untouched.
-# 3. Rewrite scaffolding placeholders that only `byt` understood.
+# 2. Rewrite scaffolding placeholders that only `byt` understood, most specific first.
+# The template carries no literal `rust-workspace` identity anymore; any leftover
+# is caught by smoke-test.sh's stale-token scan, keeping this script and `byt new`
+# in parity.
 replacements = [
-    ("rust-workspace", name),
-    ("RUST_WORKSPACE", upper),
+    ("{{PROJECT_NAME_UPPER}}", upper),
     ("{{project_name}}-core", f"{name}-core"),
     ("{{project_name}}-cli", f"{name}-cli"),
     ("{{project_name}}-tui", f"{name}-tui"),

@@ -109,12 +109,12 @@ curl http://localhost:3000/health
 
 ## Configuration
 
-Default config path: `$XDG_CONFIG_HOME/rust-workspace/config.toml`
+Default config path: `$XDG_CONFIG_HOME/{{project_name}}/config.toml`
 
-Override with `--config <path>` or environment variables using the `RUST_WORKSPACE__` prefix:
+Override with `--config <path>` or environment variables using the `{{PROJECT_NAME_UPPER}}__` prefix:
 
 ```bash
-RUST_WORKSPACE__LOGGING__LEVEL=debug cargo run -p {{project_name}}-cli -- run
+{{PROJECT_NAME_UPPER}}__LOGGING__LEVEL=debug cargo run -p {{project_name}}-cli -- run
 ```
 
 See `examples/config.toml` for all options.

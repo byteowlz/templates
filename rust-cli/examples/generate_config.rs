@@ -6,7 +6,7 @@
 use std::path::PathBuf;
 
 const APP_NAME: &str = env!("CARGO_PKG_NAME");
-const REPO_URL: &str = "https://github.com/byteowlz/rust-cli";
+const REPO_URL: &str = "https://github.com/byteowlz/{{project_name}}";
 
 fn main() -> anyhow::Result<()> {
     let manifest_dir = std::env::var("CARGO_MANIFEST_DIR")?;
@@ -14,7 +14,7 @@ fn main() -> anyhow::Result<()> {
 
     println!("Generating config files to {}", output_dir.display());
 
-    rust_cli::write_generated_files(&output_dir, APP_NAME, REPO_URL)?;
+    {{project_name_underscore}}::write_generated_files(&output_dir, APP_NAME, REPO_URL)?;
 
     println!("Generated:");
     println!("  - {}/config.schema.json", output_dir.display());

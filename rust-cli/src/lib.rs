@@ -1,4 +1,4 @@
-//! rust-cli library for config management and schema generation.
+//! {{project_name}} library for config management and schema generation.
 //!
 //! This module provides functions to generate JSON schemas and example TOML
 //! configurations from the config struct definitions.
@@ -156,12 +156,12 @@ pub fn generate_example_config(project_name: &str) -> Result<String> {
     let mut output = String::new();
     let _ = write!(
         output,
-        r#"#:schema {schema_url}"
+        r"#:schema {schema_url}
 
 # Configuration for {project_name}.
 # Copy this file to $XDG_CONFIG_HOME/{project_name}/config.toml and adjust as needed.
 
-"#
+"
     );
     output.push_str(&toml_body);
 
@@ -257,14 +257,14 @@ mod tests {
     use super::*;
 
     const APP_NAME: &str = env!("CARGO_PKG_NAME");
-    const REPO_URL: &str = "https://github.com/byteowlz/rust-cli";
+    const REPO_URL: &str = "https://github.com/byteowlz/{{project_name}}";
 
     #[test]
     fn test_schema_generation() -> Result<()> {
         let schema = generate_schema(APP_NAME, REPO_URL)?;
         anyhow::ensure!(schema.contains("\"title\""), "schema title is missing");
         anyhow::ensure!(
-            schema.contains("rust-cli configuration"),
+            schema.contains("{{project_name}} configuration"),
             "schema description is missing"
         );
         anyhow::ensure!(schema.contains("\"$schema\""), "schema metadata is missing");

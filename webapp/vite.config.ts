@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
 const port = Number(process.env.PORT) || 8790;
 
 // Bind to the tailnet interface so the app is reachable fleet-wide (and
-// registered at http://100.64.0.12:8774) without also exposing it on public
+// registered with a fleet service registry) without also exposing it on public
 // / LAN interfaces. Resolve the machine's tailnet IP at startup; fall back to
 // localhost off-tailnet. Override explicitly with HOST.
 function resolveHost(): string {
